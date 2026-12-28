@@ -1,17 +1,6 @@
-<h1 align="center">SkillMatch</h1>
-
-<p align="center">
+<h1 align="center">
   <b>Moving From Static, Unverified Skill Matching Toward a Dynamic and Explainable Framework for Part-Time Workforce Platforms</b>
-</p>
-
-<p align="center">
-  <img alt="Python" src="https://img.shields.io/badge/Python-3.10-blue">
-  <img alt="Flask" src="https://img.shields.io/badge/Flask-3.1-lightgrey">
-  <img alt="scikit-learn" src="https://img.shields.io/badge/scikit--learn-1.7-orange">
-  <img alt="Status" src="https://img.shields.io/badge/Evaluation-Simulation--based-informational">
-</p>
-
----
+</h1>
 
 ## Table of Contents
 
@@ -19,12 +8,11 @@
 2. [Key Features](#2-key-features)
 3. [Repository Structure](#3-repository-structure)
 4. [Environment and Installation](#4-environment-and-installation)
-5. [Usage](#5-usage)
-6. [Experimental Setup](#6-experimental-setup)
-7. [Results](#7-results)
-8. [Limitations](#8-limitations)
-9. [Research Paper](#9-research-paper)
-10. [Authors](#10-authors)
+5. [Experimental Setup](#5-experimental-setup)
+6. [Results](#6-results)
+8. [Limitations](#7-limitations)
+9. [Research Paper](#8-research-paper)
+10. [Authors](#9-authors)
 
 ---
 
@@ -128,42 +116,7 @@ skillmatch/
 </p>
 <p align="center"><i>Figure 1. Python runtime and installed package versions.</i></p>
 
-### Installation
-
-```bash
-# 1. Clone the repository
-git clone <https://github.com/Shivani5106/Dynamic-and-Explainable-Skill-Matching-for-Part-Time-Workforce-Platforms.git>
-cd skillmatch
-
-# 2. Create and activate a virtual environment
-python -m venv venv
-
-# Windows (PowerShell)
-venv\Scripts\Activate.ps1
-# macOS / Linux
-source venv/bin/activate
-
-# 3. Install dependencies
-pip install -r requirements.txt
-```
-
-> **Optional:** install `sentence-transformers` to replace the skill-graph similarity with SBERT embeddings (see `skillmatch/embed.py`).
-
 ---
-
-## 5. Usage
-
-Run the following from the repository root.
-
-| Step | Command | Output |
-|---|---|---|
-| 1. Run all experiments | `python run_experiments.py` | CSV and JSON files in `results/` |
-| 1a. Quick smoke test | `python run_experiments.py --quick` | Reduced run (about 1 minute) |
-| 2. Generate figures | `python make_figures.py` | `results/fig_*.png` |
-| 3. Generate report tables | `python make_report.py` | `results/PAPER_RESULTS.md` |
-| 4. Launch the dashboard | `python app.py` | <http://127.0.0.1:5000> |
-
-On macOS/Linux, if the `skillmatch` package is not found, prefix commands with `PYTHONPATH=.`.
 
 ### Experiment Run
 
@@ -176,7 +129,7 @@ The complete suite finishes in **442 seconds** on a single CPU process. The cons
 
 ---
 
-## 6. Experimental Setup
+## 5. Experimental Setup
 
 | Parameter | Value |
 |---|---|
@@ -205,11 +158,11 @@ The complete suite finishes in **442 seconds** on a single CPU process. The cons
 
 ---
 
-## 7. Results
+## 6. Results
 
 All values are mean ± 95% CI over simulation seeds. The oracle uses ground truth and is a ceiling, not a real system.
 
-### 7.1 Headline Findings
+### 6.1 Headline Findings
 
 | Finding | Result |
 |---|---|
@@ -221,7 +174,7 @@ All values are mean ± 95% CI over simulation seeds. The oracle uses ground trut
 | Fairness cost | Group B is under-represented in the top-5 by 3.9 percentage points |
 | Inference latency | About 11 ms per task with factor-level explanations (600 workers) |
 
-### 7.2 Main Comparison (Table A)
+### 6.2 Main Comparison (Table A)
 
 <p align="center">
   <img src="docs/screenshots/03_table_A_main_comparison.png" alt="Table A: Main comparison" width="95%">
@@ -233,7 +186,7 @@ All values are mean ± 95% CI over simulation seeds. The oracle uses ground trut
 </p>
 <p align="center"><i>Figure 3. NDCG@5 for baselines, the claims-only control, the full framework, and its ablations.</i></p>
 
-### 7.3 Ablation Study (Table B)
+### 6.3 Ablation Study (Table B)
 
 <p align="center">
   <img src="docs/screenshots/04_table_B_ablation.png" alt="Table B: Ablation study" width="95%">
@@ -242,7 +195,7 @@ All values are mean ± 95% CI over simulation seeds. The oracle uses ground trut
 
 > **Note:** The large drop from removing bilateral preferences (−0.131) largely reflects the simulator defining suitability to require preference compatibility. It should not be read as independent evidence for that component.
 
-### 7.4 Learning Curve and Profile Adaptation (Table C)
+### 6.4 Learning Curve and Profile Adaptation (Table C)
 
 <p align="center">
   <img src="docs/screenshots/05_table_C_learning_curve.png" alt="Table C: Learning curve" width="95%">
@@ -256,7 +209,7 @@ All values are mean ± 95% CI over simulation seeds. The oracle uses ground trut
 
 With profile updates, NDCG@5 rises from 0.889 at cold start to 0.908 at epoch 5. Verification helps most at cold start (0.889 against 0.851 without it).
 
-### 7.5 Robustness to Claim Inflation (Table D)
+### 6.5 Robustness to Claim Inflation (Table D)
 
 <p align="center">
   <img src="docs/screenshots/06_table_D_claim_inflation.png" alt="Table D: Sensitivity to claim inflation" width="95%">
@@ -270,7 +223,7 @@ With profile updates, NDCG@5 rises from 0.889 at cold start to 0.908 at epoch 5.
 
 The gain from verification grows from +0.013 (no inflation) to +0.027 (60% inflation). The claims-only control falls from 0.871 to 0.832, while the full framework moves only from 0.906 to 0.899.
 
-### 7.6 Fairness Analysis (Tables E and F)
+### 6.6 Fairness Analysis (Tables E and F)
 
 Group B is given lower verification access by assumption. Group membership is **never** used as a model feature.
 
@@ -286,14 +239,14 @@ Group B is given lower verification access by assumption. Group membership is **
 
 Verification improves accuracy but can disadvantage workers who cannot readily obtain evidence. The representation gap grows to 8.0 percentage points when group B's verification access falls to 0.20, and vanishes at equal access. Alternative evidence routes (for example, short skill assessments) and routine fairness audits are needed.
 
-### 7.7 Stable Two-Sided Assignment (Table G)
+### 6.7 Stable Two-Sided Assignment (Table G)
 
 <p align="center">
   <img src="docs/screenshots/09_table_G_stable_assignment.png" alt="Table G: Two-sided stable assignment" width="95%">
 </p>
 <p align="center"><i>Table G. Task-proposing deferred acceptance (60 tasks per epoch, epochs 1–5).</i></p>
 
-### 7.8 Efficiency
+### 6.8 Efficiency
 
 | Measure | Value |
 |---|---|
@@ -305,7 +258,7 @@ Timings depend on hardware and are reported for the single-process Windows host 
 
 ---
 
-## 8. Limitations
+## 7. Limitations
 
 1. All results come from a simulator whose assumptions were chosen by the authors (inflation rate, verifier accuracy, definition of suitability). Different assumptions would change the numbers.
 2. Verification-quality statistics reflect the assumed verifier accuracy and are consistency checks, not findings.
@@ -322,9 +275,11 @@ Timings depend on hardware and are reported for the single-process Windows host 
 
 ---
 
-## 9. Research Paper
+## 8. Research Paper
 
-The full paper is included in this repository: [`docs/paper/Skill_Matching_Paper.pdf`](docs/paper/Skill_Matching_Paper.pdf)
+The full paper is included in this repository: [RESEARCH PAPER](https://github.com/user-attachments/files/36928280/212224040313-Miniproject-R2-W2A-IEEE-Conf-doc-Review2.2.docx)
+
+
 
 Every table and figure above can be regenerated from the code. `results/PAPER_RESULTS.md` is produced by `make_report.py` directly from the result CSVs.
 
@@ -338,7 +293,7 @@ Saveetha Engineering College, Chennai, India.
 
 ---
 
-## 10. Authors
+## 9. Authors
 
 | Name | Affiliation |
 |---|---|
