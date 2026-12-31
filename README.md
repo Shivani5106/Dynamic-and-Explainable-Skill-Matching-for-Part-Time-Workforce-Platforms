@@ -12,12 +12,11 @@
 6. [Environment and Installation](#6-environment-and-installation)
 7. [Experimental Setup](#7-experimental-setup)
 8. [Results](#8-results)
-9. [Output](#9-output)
-10. [Results and Impact](#10-results-and-impact)
-11. [Limitations](#11-limitations)
-12. [Research Paper](#12-research-paper)
-13. [Articles Published / References](#13-articles-published--references)
-14. [Authors](#14-authors)
+9. [Results and Impact](#10-results-and-impact)
+10. [Limitations](#11-limitations)
+11. [Research Paper](#12-research-paper)
+12. [Articles Published / References](#13-articles-published--references)
+13. [Authors](#14-authors)
  
 ---
  
@@ -307,30 +306,10 @@ Verification improves accuracy but can disadvantage workers who cannot readily o
 | Complete experiment suite | 442 s |
  
 Timings depend on hardware and are reported for the single-process Windows host described in [Section 6](#6-environment-and-installation).
- 
+
 ---
  
-## 9. Output
- 
-**Output 1 – Top-5 worker recommendations with explanations.** The dashboard ranks the five best-fit workers for a task and lists each factor contribution, flags blocking factors, and distinguishes verified skills from merely claimed ones.
- 
-<p align="center">
-  <img src="docs/screenshots/13_dashboard_top5.png" alt="Dashboard: top-5 recommendations with explanations" width="80%">
-</p>
-<p align="center"><i>Figure 6. Dashboard showing the top-5 workers for a task with factor-level explanations.</i></p>
- 
-**Output 2 – Feedback form and dynamic profile update.** After a task is completed, the feedback form updates the worker's proficiency immediately using the update rule in Section 1.
- 
-<p align="center">
-  <img src="docs/screenshots/14_dashboard_feedback.png" alt="Dashboard: feedback form updating a worker profile" width="80%">
-</p>
-<p align="center"><i>Figure 7. Feedback form and the resulting profile update.</i></p>
- 
-**Headline output (simulation):** NDCG@5 of **0.903** for the full framework, against 0.261–0.792 for the baselines.
- 
----
- 
-## 10. Results and Impact
+## 9. Results and Impact
  
 SkillMatch ranks workers more accurately than keyword, semantic, supervised, and preference-only baselines in a controlled simulation, and the advantage over a tuned claims-only control grows as more workers inflate their claims (+0.013 with no inflation, +0.027 at 60%). Each recommendation comes with a factor-level explanation, and profiles adapt as task outcomes arrive.
  
@@ -342,7 +321,7 @@ This project serves as a foundation for future work on fair, explainable, and ad
  
 ---
  
-## 11. Limitations
+## 10. Limitations
  
 1. All results come from a simulator whose assumptions were chosen by the authors (inflation rate, verifier accuracy, definition of suitability). Different assumptions would change the numbers.
 2. Verification-quality statistics reflect the assumed verifier accuracy and are consistency checks, not findings.
@@ -357,7 +336,7 @@ This project serves as a foundation for future work on fair, explainable, and ad
  
 ---
  
-## 12. Research Paper
+## 11. Research Paper
  
 The full paper is linked here: [RESEARCH PAPER](https://github.com/user-attachments/files/36928280/212224040313-Miniproject-R2-W2A-IEEE-Conf-doc-Review2.2.docx)
  
@@ -373,7 +352,7 @@ Saveetha Engineering College, Chennai, India.
  
 ---
  
-## 13. Articles Published / References
+## 12. Articles Published / References
  
 1. D. Gale and L. S. Shapley, "College admissions and the stability of marriage," *The American Mathematical Monthly*, vol. 69, no. 1, pp. 9–15, 1962.
 2. K. Järvelin and J. Kekäläinen, "Cumulated gain-based evaluation of IR techniques," *ACM Transactions on Information Systems*, vol. 20, no. 4, pp. 422–446, 2002.
@@ -387,7 +366,7 @@ Saveetha Engineering College, Chennai, India.
  
 ---
  
-## 14. Authors
+## 13. Authors
  
 | Name | Affiliation |
 |---|---|
